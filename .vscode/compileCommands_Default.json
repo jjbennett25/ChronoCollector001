@@ -1,5 +1,21 @@
 [
 	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\BTTask_CalculateSearchPath.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\BTTask_CalculateSearchPath.h",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
 		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\ChronoAnimInstance.cpp",
 		"arguments": [
 			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
@@ -9,6 +25,22 @@
 	},
 	{
 		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\ChronoAnimInstance.h",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\ChronoAtmosphereStage.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\ChronoAtmosphereStage.h",
 		"arguments": [
 			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
 			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
@@ -81,6 +113,46 @@
 	},
 	{
 		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\ChronoCollector.h",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\TacticalAIController.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\TacticalAIController.h",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\TacticalAIStats.h",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\TacticalMemoryComponent.cpp",
+		"arguments": [
+			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
+			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
+		],
+		"directory": "C:\\Program Files\\Epic Games\\UE_5.5\\Engine\\Source"
+	},
+	{
+		"file": "C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\Source\\ChronoCollector\\TacticalMemoryComponent.h",
 		"arguments": [
 			"C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe",
 			"@C:\\Users\\jjben\\Desktop\\GProjects\\ChronoCollector\\.vscode\\compileCommands_Default\\ChronoCollector.1.rsp"
