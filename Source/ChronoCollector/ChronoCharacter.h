@@ -1,4 +1,3 @@
-// Source/ChronoCollector/ChronoCharacter.h
 #pragma once
 
 #include "CoreMinimal.h"
@@ -8,6 +7,7 @@
 
 class USceneComponent;
 class UStaticMeshComponent;
+class UNiagaraSystem;
 
 UCLASS()
 class CHRONOCOLLECTOR_API AChronoCharacter : public ACharacter
@@ -17,18 +17,20 @@ class CHRONOCOLLECTOR_API AChronoCharacter : public ACharacter
 public:
 	AChronoCharacter();
 
-	virtual void OnConstruction(const FTransform& Transform) override;
-
 protected:
 	virtual void BeginPlay() override;
 	virtual bool CanJumpInternal_Implementation() const override;
 
 public:
+	// Intercepts all Blueprint & C++ movement input so FacingSignX (+1 Right / -1 Left) & Right-Click Aim always work
+	virtual void AddMovementInput(FVector WorldDirection, float ScaleValue = 1.0f, bool bForce = false) override;
 	virtual void Jump() override;
 	virtual void StopJumping() override;
 	virtual void OnJumped_Implementation() override;
 	virtual void OnMovementModeChanged(EMovementMode PrevMovementMode, uint8 PreviousCustomMode = 0) override;
 	virtual void FellOutOfWorld(const class UDamageType& dmgType) override;
+	virtual float TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent, class AController* EventInstigator, AActor* DamageCauser) override;
+	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 
 	UFUNCTION(BlueprintCallable, Category = "Chrono|Movement")
 	void MoveHorizontal(float AxisValue);
@@ -38,6 +40,19 @@ public:
 
 	UFUNCTION(BlueprintCallable, Category = "Chrono|Movement")
 	void SnapToMovementPlane();
+
+	/** Called by ChronoProceduralCourse so no PlayerStart is needed and camera stays locked to 2.5D side-scroller. */
+	UFUNCTION(BlueprintCallable, Category = "Chrono|Movement")
+	void TeleportToProceduralStart(const FVector& StartLocation, float InTrackY);
+
+	UFUNCTION(BlueprintCallable, Category = "Chrono|WeaponRig")
+	void StartAiming();
+
+	UFUNCTION(BlueprintCallable, Category = "Chrono|WeaponRig")
+	void StopAiming();
+
+	UFUNCTION(BlueprintCallable, Category = "Chrono|WeaponRig")
+	void FirePaintball();
 
 	UFUNCTION(BlueprintCallable, Category = "Chrono|Boundaries")
 	void SetSafeRespawnTransform(const FTransform& NewRespawnTransform);
@@ -51,55 +66,35 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Chrono|Boundaries")
 	FTransform GetSafeRespawnTransform() const { return SafeRespawnTransform; }
 
-	UFUNCTION(BlueprintCallable, Category = "Chrono|WeaponRig")
-	void RefreshWeaponSocketAttachment();
+	// --- Hand-Socketed Level Rifle Components ---
 
-	// --- Hand-Socketed Rifle Components (Attached to GetMesh() -> "RifleGripSocket" on hand_r) ---
-
-	/** Snaps to RifleGripSocket on hand_r with AbsoluteScale=true so 0.01 FBX bone scale never shrinks rifle. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chrono|WeaponRig")
 	TObjectPtr<USceneComponent> RifleSwayPivot;
 
-	/** Assign steampunk_rifle StaticMesh here in BP_PlayerChar. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chrono|WeaponRig")
 	TObjectPtr<UStaticMeshComponent> RifleMesh;
 
-	/** Muzzle socket at the rifle barrel tip. */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Chrono|WeaponRig")
 	TObjectPtr<USceneComponent> RifleMuzzlePoint;
 
-	// --- Character & Rifle Socket Alignment (Live Editable in BP_PlayerChar Viewport) ---
-
-	/** Socket name created on bone 'hand_r' inside SteampunkChar_Skeleton. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chrono|WeaponRig")
 	FName RifleAttachSocketName = TEXT("RifleGripSocket");
 
-	/** Places boots of 175 cm Meshy character flush on the bottom of the 88 cm half-height capsule. */
+	/** Hold Right-Click to plant feet in place and aim Left/Right with A/D. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chrono|WeaponRig")
-	FVector CharacterMeshLocation = FVector(0.0f, 0.0f, -88.0f);
+	bool bStopMovementWhileAiming = true;
 
-	/** Base Yaw so character faces +X when moving right (-90 for standard UE/Meshy Y-forward import). */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chrono|WeaponRig")
-	float CharacterBaseYaw = -90.0f;
-
-	/** Fine-tune rotation of the rifle relative to hand_r's RifleGripSocket. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chrono|WeaponRig")
-	FRotator RifleSocketRotationOffset = FRotator(0.0f, 0.0f, 0.0f);
-
-	/** Shifts rifle so its pistol grip sits dead-center on RifleGripSocket (0,0,0). */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chrono|WeaponRig")
-	FVector RifleGripMeshOffset = FVector(27.4f, 0.0f, 11.1f);
+	UPROPERTY(BlueprintReadOnly, Category = "Chrono|WeaponRig")
+	bool bIsAiming = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chrono|WeaponRig")
-	FRotator RifleMeshRotation = FRotator(0.0f, 180.0f, 0.0f);
+	float RifleAirLagPitchDeg = 5.0f;
 
-	/** World-space scale of steampunk_rifle (0.38 turns 190 cm sculpt into realistic ~72 cm rifle). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chrono|WeaponRig")
-	FVector RifleMeshScale = FVector(0.38f, 0.38f, 0.38f);
+	TArray<FLinearColor> PaintballPalette;
 
-	/** Organic secondary pitch lag on the rifle during jumps, falls, and landings. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Chrono|WeaponRig")
-	float RifleAirLagPitchDeg = 12.0f;
+	TObjectPtr<UNiagaraSystem> MuzzleFlashVFX;
 
 	// --- 2.5D Plane & Movement Parameters ---
 
@@ -149,6 +144,7 @@ public:
 	float JumpBufferDuration = 0.12f;
 
 private:
+	void AttachPivotToHandBone();
 	void StartApexGravityTimer();
 	void ApplyFallGravity();
 	void ExpireCoyoteTime();
@@ -159,15 +155,18 @@ private:
 
 	FTransform SafeRespawnTransform;
 	int32 ActiveCheckpointOrder = -1;
+	int32 NextPaletteIndex = 0;
 
 	FTimerHandle CoyoteTimerHandle;
 	FTimerHandle JumpBufferTimerHandle;
 	FTimerHandle ApexGravityTimerHandle;
 	FTimerHandle VisualMotionTimerHandle;
 
+	float BaseMeshYaw = -90.0f;
+	float FacingSignX = 1.0f; // +1.0 = Right (+X), -1.0 = Left (-X)
 	float TargetFacingOffsetYaw = 0.0f;
 	float CurrentFacingOffsetYaw = 0.0f;
-	FRotator CurrentRifleDynRot = FRotator::ZeroRotator;
+	float CurrentRifleDynPitch = 0.0f;
 	float LandingSquashAlpha = 0.0f;
 
 	bool bCoyoteTimeActive = false;

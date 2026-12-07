@@ -1,5 +1,3 @@
-// Copyright Epic Games, Inc. All Rights Reserved.
-
 using UnrealBuildTool;
 
 public class ChronoCollector : ModuleRules
@@ -16,6 +14,8 @@ public class ChronoCollector : ModuleRules
 			"InputCore",
 			"EnhancedInput",
 			"UMG",
+			"Slate",
+			"SlateCore",
 			"Niagara",
 			"AIModule",
 			"GameplayTasks",

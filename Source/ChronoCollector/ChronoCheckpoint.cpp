@@ -8,6 +8,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Engine/World.h"
 
+
 AChronoCheckpoint::AChronoCheckpoint()
 {
 	PrimaryActorTick.bCanEverTick = false;
